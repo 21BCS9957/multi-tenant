@@ -39,7 +39,9 @@ class DynamicDatabaseSwitcherMiddleware
                 ], 500);
             }
         } else {
-            Config::set('database.default', 'sqlite');
+            // For shared database, use the default connection from .env (should be 'pgsql' for Supabase)
+            // Config::set('database.default', 'sqlite'); // Old hardcoded value
+            // Default connection will be used (DB_CONNECTION from .env)
         }
 
         return $next($request);

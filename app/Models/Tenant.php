@@ -10,7 +10,8 @@ class Tenant extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $connection = 'sqlite';
+    // Use default database connection (will use DB_CONNECTION from .env)
+    // protected $connection = 'sqlite';
 
     protected $fillable = [
         'name',

@@ -22,6 +22,23 @@
             @endauth
         </div>
     </div>
+    
+    @auth
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8 py-4">
+                <a href="{{ route('dashboard', ['tenant' => $tenant->tenant_code]) }}" 
+                   class="text-gray-700 hover:text-blue-600 font-medium {{ request()->routeIs('dashboard') ? 'text-blue-600 border-b-2 border-blue-600' : '' }}">
+                    Dashboard
+                </a>
+                <a href="{{ route('projects.index', ['tenant' => $tenant->tenant_code]) }}" 
+                   class="text-gray-700 hover:text-blue-600 font-medium {{ request()->routeIs('projects.*') ? 'text-blue-600 border-b-2 border-blue-600' : '' }}">
+                    Projects
+                </a>
+            </div>
+        </div>
+    </nav>
+    @endauth
     @endif
 
     <main>

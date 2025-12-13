@@ -80,12 +80,9 @@
                             {{ $project->created_at->format('M d, Y') }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <a href="#" class="text-blue-600 hover:text-blue-900 mr-3">View</a>
+                            <a href="{{ route('projects.show', ['tenant' => $tenant->tenant_code, 'project' => $project->id]) }}" class="text-blue-600 hover:text-blue-900 mr-3">View</a>
                             @can('update', $project)
-                            <a href="#" class="text-green-600 hover:text-green-900 mr-3">Edit</a>
-                            @endcan
-                            @can('delete', $project)
-                            <a href="#" class="text-red-600 hover:text-red-900">Delete</a>
+                            <a href="{{ route('projects.edit', ['tenant' => $tenant->tenant_code, 'project' => $project->id]) }}" class="text-green-600 hover:text-green-900 mr-3">Edit</a>
                             @endcan
                         </td>
                     </tr>
@@ -94,8 +91,11 @@
             </table>
         </div>
 
-        <div class="mt-4">
-            {{ $projects->links() }}
+        <div class="mt-4 flex justify-between items-center">
+            {{ $projects->appends(['tenant' => $tenant->tenant_code])->links() }}
+            <a href="{{ route('projects.index', ['tenant' => $tenant->tenant_code]) }}" class="text-blue-600 hover:text-blue-800">
+                View All Projects →
+            </a>
         </div>
         @else
         <div class="text-center py-8 text-gray-500">
